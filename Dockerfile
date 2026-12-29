@@ -1,4 +1,13 @@
-FROM linuxserver/opera:142.0.6098.45-ls312
+FROM linuxserver/opera:142.0.6098.63-ls313
+
+# Fail the build if the security update has not reached the mirror.
+ARG SUDO_MIN=1.9.16p2-3+deb13u9
+ARG PASSWD_MIN=1:4.17.5-0+deb13u1
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade sudo \
+ && rm -rf /var/lib/apt/lists/* \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' sudo)" ge "$SUDO_MIN" \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' passwd)" ge "$PASSWD_MIN"
 
 # Opera runs on Xwayland instead of as a Wayland client. The Selkies 2.3.0 compositor doesn't keep a
 # Wayland client's popups on the screen (selkies-project/selkies#721): submenus opened off-screen and
