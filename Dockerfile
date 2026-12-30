@@ -1,4 +1,4 @@
-FROM linuxserver/opera:142.0.6098.63-ls313
+FROM linuxserver/opera:143.0.6115.8-ls314
 
 # Fail the build if the security update has not reached the mirror.
 ARG SUDO_MIN=1.9.16p2-3+deb13u9
